@@ -113,6 +113,13 @@ diff reports/model_results.md rerun-rq3/model_results.md    # only the "Generate
 and R10. That is expected: the committed results report those three as not converged too. Other R
 or package versions may change the last digits.
 
+The PRs and "Share at level 3" columns of Table 4 come straight from `reports/frame.csv`
+(base R, no packages needed):
+
+```bash
+Rscript --vanilla -e 'd <- read.csv("reports/frame.csv"); l3 <- d$how_detail == 3; print(data.frame(PRs = c(all = nrow(d), table(d$agent)), level3_pct = round(100 * c(mean(l3), tapply(l3, d$agent, mean)), 1)))'
+```
+
 ## Repository map
 
 ```
