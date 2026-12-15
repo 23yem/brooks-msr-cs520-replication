@@ -1,0 +1,145 @@
+id,cluster,tier,trial,request,gold,acceptable,chosen_first,all_loaded,outcome,error,model,effort,input_tokens,output_tokens
+C-C1-001,C1,clear,1,I paused a big refactor effort last week. Pick it back up and re-check what's still true before touching anything.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle|fret-repo-orientation,correct,,gpt-5.6-terra,medium,45243,526
+C-C1-001,C1,clear,2,I paused a big refactor effort last week. Pick it back up and re-check what's still true before touching anything.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle,correct,,gpt-5.6-terra,medium,29811,236
+C-C1-001,C1,clear,3,I paused a big refactor effort last week. Pick it back up and re-check what's still true before touching anything.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle,correct,,gpt-5.6-terra,medium,45256,405
+C-C1-002,C1,clear,1,This line of work is finished. Write the wrap-up notes so nobody accidentally reopens its scope.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle,correct,,gpt-5.6-terra,medium,45122,356
+C-C1-002,C1,clear,2,This line of work is finished. Write the wrap-up notes so nobody accidentally reopens its scope.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle,correct,,gpt-5.6-terra,medium,29863,256
+C-C1-002,C1,clear,3,This line of work is finished. Write the wrap-up notes so nobody accidentally reopens its scope.,fret-workstream-lifecycle,,fret-workstream-lifecycle,fret-workstream-lifecycle,correct,,gpt-5.6-terra,medium,45161,384
+C-C1-003,C1,clear,1,The rendering glitch only reproduces on my Pixel and an iPhone. Get the smallest build running on both and collect logs I can attach to the design record.,fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug|fret-repo-orientation,correct,,gpt-5.6-terra,medium,45307,464
+C-C1-003,C1,clear,2,The rendering glitch only reproduces on my Pixel and an iPhone. Get the smallest build running on both and collect logs I can attach to the design record.,fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug,correct,,gpt-5.6-terra,medium,45262,406
+C-C1-003,C1,clear,3,The rendering glitch only reproduces on my Pixel and an iPhone. Get the smallest build running on both and collect logs I can attach to the design record.,fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug,correct,,gpt-5.6-terra,medium,29824,246
+C-C1-004,C1,boundary,1,"Check that our GPU backend assumptions actually hold on physical phones, not simulators.",fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug,correct,,gpt-5.6-terra,medium,29783,220
+C-C1-004,C1,boundary,2,"Check that our GPU backend assumptions actually hold on physical phones, not simulators.",fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug,correct,,gpt-5.6-terra,medium,45120,356
+C-C1-004,C1,boundary,3,"Check that our GPU backend assumptions actually hold on physical phones, not simulators.",fret-mobile-real-device-debug,,fret-mobile-real-device-debug,fret-mobile-real-device-debug,correct,,gpt-5.6-terra,medium,29845,288
+C-C1-005,C1,clear,1,"Before I start restructuring code that spans several crates, make sure the platform windowing library hasn't leaked into the portable core.",fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,45162,410
+C-C1-005,C1,clear,2,"Before I start restructuring code that spans several crates, make sure the platform windowing library hasn't leaked into the portable core.",fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,29765,196
+C-C1-005,C1,clear,3,"Before I start restructuring code that spans several crates, make sure the platform windowing library hasn't leaked into the portable core.",fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,29766,220
+C-C1-006,C1,clear,1,Did my last change break any crate layering rules? Report any drift.,fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,29813,286
+C-C1-006,C1,clear,2,Did my last change break any crate layering rules? Report any drift.,fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,29817,258
+C-C1-006,C1,clear,3,Did my last change break any crate layering rules? Report any drift.,fret-boundary-checks,,fret-boundary-checks,fret-boundary-checks,correct,,gpt-5.6-terra,medium,45077,367
+C-C1-007,C1,clear,1,"I'm new to this codebase. Where should a keyboard-shortcut feature live, and what's the quickest demo to try it in?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,45154,471
+C-C1-007,C1,clear,2,"I'm new to this codebase. Where should a keyboard-shortcut feature live, and what's the quickest demo to try it in?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,44966,401
+C-C1-007,C1,clear,3,"I'm new to this codebase. Where should a keyboard-shortcut feature live, and what's the quickest demo to try it in?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,45143,384
+C-C1-008,C1,boundary,1,"Which crate owns text input, and what's the fastest thing I can run to iterate on it?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,29816,249
+C-C1-008,C1,boundary,2,"Which crate owns text input, and what's the fastest thing I can run to iterate on it?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,29777,207
+C-C1-008,C1,boundary,3,"Which crate owns text input, and what's the fastest thing I can run to iterate on it?",fret-repo-orientation,,fret-repo-orientation,fret-repo-orientation,correct,,gpt-5.6-terra,medium,29749,228
+C-C2-009,C2,clear,1,Create a collection with an HNSW index in Milvus for 768-dimensional vectors.,indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29546,217
+C-C2-009,C2,clear,2,Create a collection with an HNSW index in Milvus for 768-dimensional vectors.,indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29528,199
+C-C2-009,C2,clear,3,Create a collection with an HNSW index in Milvus for 768-dimensional vectors.,indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29595,209
+C-C2-010,C2,boundary,1,"I have 10 million vectors. Should I use IVF or HNSW, and how should the schema look?",indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29611,245
+C-C2-010,C2,boundary,2,"I have 10 million vectors. Should I use IVF or HNSW, and how should the schema look?",indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29611,244
+C-C2-010,C2,boundary,3,"I have 10 million vectors. Should I use IVF or HNSW, and how should the schema look?",indexing,,indexing,indexing,correct,,gpt-5.6-terra,medium,29614,250
+C-C2-011,C2,clear,1,Convert my product photos and their captions into vectors. Which model should I use?,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29498,149
+C-C2-011,C2,clear,2,Convert my product photos and their captions into vectors. Which model should I use?,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29492,161
+C-C2-011,C2,clear,3,Convert my product photos and their captions into vectors. Which model should I use?,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29541,177
+C-C2-012,C2,clear,1,Compare BGE and OpenAI embeddings for encoding my support tickets.,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29497,181
+C-C2-012,C2,clear,2,Compare BGE and OpenAI embeddings for encoding my support tickets.,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29547,242
+C-C2-012,C2,clear,3,Compare BGE and OpenAI embeddings for encoding my support tickets.,embedding,,embedding,embedding,correct,,gpt-5.6-terra,medium,29580,231
+C-C2-013,C2,clear,1,Build a chat-with-our-docs system over the company wiki that reduces hallucination.,rag,,pilot,pilot|rag|indexing|embedding,wrong,,gpt-5.6-terra,medium,30231,733
+C-C2-013,C2,clear,2,Build a chat-with-our-docs system over the company wiki that reduces hallucination.,rag,,pilot,pilot|rag,wrong,,gpt-5.6-terra,medium,29922,438
+C-C2-013,C2,clear,3,Build a chat-with-our-docs system over the company wiki that reduces hallucination.,rag,,rag,rag|pilot,correct,,gpt-5.6-terra,medium,29811,339
+C-C2-014,C2,boundary,1,I want semantic search over our contract PDFs that grounds the model's answers in the text.,rag,,rag,rag|pilot,correct,,gpt-5.6-terra,medium,29761,308
+C-C2-014,C2,boundary,2,I want semantic search over our contract PDFs that grounds the model's answers in the text.,rag,,rag,rag|pilot|embedding|indexing,correct,,gpt-5.6-terra,medium,45082,557
+C-C2-014,C2,boundary,3,I want semantic search over our contract PDFs that grounds the model's answers in the text.,rag,,pilot,pilot|rag|embedding|indexing,wrong,,gpt-5.6-terra,medium,30195,532
+C-C2-015,C2,boundary,1,I want to build a backend API for a movie recommendation service.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,41798,365
+C-C2-015,C2,boundary,2,I want to build a backend API for a movie recommendation service.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,29581,196
+C-C2-015,C2,boundary,3,I want to build a backend API for a movie recommendation service.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,29618,226
+C-C2-016,C2,boundary,1,Help me design a data pipeline for an LLM-powered application.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,29605,222
+C-C2-016,C2,boundary,2,Help me design a data pipeline for an LLM-powered application.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,29609,239
+C-C2-016,C2,boundary,3,Help me design a data pipeline for an LLM-powered application.,pilot,,pilot,pilot,correct,,gpt-5.6-terra,medium,29608,224
+C-C3-017,C3,clear,1,"Test the sign-in and sign-up flows end to end, including the callback after login.",qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,29291,219
+C-C3-017,C3,clear,2,"Test the sign-in and sign-up flows end to end, including the callback after login.",qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,29293,214
+C-C3-017,C3,clear,3,"Test the sign-in and sign-up flows end to end, including the callback after login.",qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,29296,216
+C-C3-018,C3,clear,1,Verify that a user whose session times out gets handled correctly when they come back.,qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,44173,356
+C-C3-018,C3,clear,2,Verify that a user whose session times out gets handled correctly when they come back.,qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,29290,210
+C-C3-018,C3,clear,3,Verify that a user whose session times out gets handled correctly when they come back.,qa-auth,,qa-auth,qa-auth,correct,,gpt-5.6-terra,medium,29281,183
+C-C3-019,C3,clear,1,"Test creating, editing and deleting a site, including the sidebar and location picker.",qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,29289,190
+C-C3-019,C3,clear,2,"Test creating, editing and deleting a site, including the sidebar and location picker.",qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,29289,190
+C-C3-019,C3,clear,3,"Test creating, editing and deleting a site, including the sidebar and location picker.",qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,29253,172
+C-C3-020,C3,boundary,1,Make sure the team vote works when someone wants to delete a site.,qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,44435,447
+C-C3-020,C3,boundary,2,Make sure the team vote works when someone wants to delete a site.,qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,75655,880
+C-C3-020,C3,boundary,3,Make sure the team vote works when someone wants to delete a site.,qa-sites,,qa-sites,qa-sites,correct,,gpt-5.6-terra,medium,44356,417
+C-C3-021,C3,clear,1,Test the marketing homepage hero and pricing carousel at mobile widths.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29240,210
+C-C3-021,C3,clear,2,Test the marketing homepage hero and pricing carousel at mobile widths.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29286,231
+C-C3-021,C3,clear,3,Test the marketing homepage hero and pricing carousel at mobile widths.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29248,177
+C-C3-022,C3,clear,1,Check that the top navigation links on the public front page all work.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29282,206
+C-C3-022,C3,clear,2,Check that the top navigation links on the public front page all work.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29280,199
+C-C3-022,C3,clear,3,Check that the top navigation links on the public front page all work.,qa-landing,,qa-landing,qa-landing,correct,,gpt-5.6-terra,medium,29282,214
+C-C3-023,C3,clear,1,"Verify the PDF, Excel and CSV downloads come out right when filters are applied.",qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29250,163
+C-C3-023,C3,clear,2,"Verify the PDF, Excel and CSV downloads come out right when filters are applied.",qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29287,202
+C-C3-023,C3,clear,3,"Verify the PDF, Excel and CSV downloads come out right when filters are applied.",qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29288,217
+C-C3-024,C3,boundary,1,Check that free accounts can't download spreadsheet exports but paid tiers can.,qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29241,183
+C-C3-024,C3,boundary,2,Check that free accounts can't download spreadsheet exports but paid tiers can.,qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29243,214
+C-C3-024,C3,boundary,3,Check that free accounts can't download spreadsheet exports but paid tiers can.,qa-export,,qa-export,qa-export,correct,,gpt-5.6-terra,medium,29201,143
+C-C4-025,C4,clear,1,"Find plumbers near Austin from Google's local services listings, filtered by job type.",google-local-services-search,,google-local-services-search,google-local-services-search,correct,,gpt-5.6-terra,medium,29431,194
+C-C4-025,C4,clear,2,"Find plumbers near Austin from Google's local services listings, filtered by job type.",google-local-services-search,,google-local-services-search,google-local-services-search,correct,,gpt-5.6-terra,medium,29436,214
+C-C4-025,C4,clear,3,"Find plumbers near Austin from Google's local services listings, filtered by job type.",google-local-services-search,,google-local-services-search,google-local-services-search,correct,,gpt-5.6-terra,medium,29366,170
+C-C4-026,C4,clear,1,Get the provider identifiers for HVAC services in this city.,google-local-services-search,,,,no_skill,,gpt-5.6-terra,medium,13616,61
+C-C4-026,C4,clear,2,Get the provider identifiers for HVAC services in this city.,google-local-services-search,,google-local-services-search,google-local-services-search,correct,,gpt-5.6-terra,medium,29418,236
+C-C4-026,C4,clear,3,Get the provider identifiers for HVAC services in this city.,google-local-services-search,,,,no_skill,,gpt-5.6-terra,medium,14566,57
+C-C4-027,C4,clear,1,Search eBay UK for vintage film cameras and give me 50 results.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29440,209
+C-C4-027,C4,clear,2,Search eBay UK for vintage film cameras and give me 50 results.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29442,226
+C-C4-027,C4,clear,3,Search eBay UK for vintage film cameras and give me 50 results.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29401,169
+C-C4-028,C4,clear,1,List the first two pages of eBay listings for a mechanical keyboard in the electronics category.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29414,180
+C-C4-028,C4,clear,2,List the first two pages of eBay listings for a mechanical keyboard in the electronics category.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29450,215
+C-C4-028,C4,clear,3,List the first two pages of eBay listings for a mechanical keyboard in the electronics category.,ebay-search,,ebay-search,ebay-search,correct,,gpt-5.6-terra,medium,29441,195
+C-C4-029,C4,clear,1,Get video search results for 'sourdough starter' in French with safe search on.,google-videos-search,,google-videos-search,google-videos-search,correct,,gpt-5.6-terra,medium,29369,164
+C-C4-029,C4,clear,2,Get video search results for 'sourdough starter' in French with safe search on.,google-videos-search,,google-videos-search,google-videos-search,correct,,gpt-5.6-terra,medium,29372,146
+C-C4-029,C4,clear,3,Get video search results for 'sourdough starter' in French with safe search on.,google-videos-search,,google-videos-search,google-videos-search,correct,,gpt-5.6-terra,medium,29449,200
+C-C4-030,C4,clear,1,"Pull mobile-specific video results for this topic, filtered to the past month.",google-videos-search,,google-videos-search,google-videos-search,correct,,gpt-5.6-terra,medium,29451,217
+C-C4-030,C4,clear,2,"Pull mobile-specific video results for this topic, filtered to the past month.",google-videos-search,,google-videos-search,google-videos-search,correct,,gpt-5.6-terra,medium,29458,222
+C-C4-030,C4,clear,3,"Pull mobile-specific video results for this topic, filtered to the past month.",google-videos-search,,,,no_skill,,gpt-5.6-terra,medium,14570,62
+C-C4-031,C4,clear,1,Index the markdown files in this folder so I can privately ask questions over them.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29483,224
+C-C4-031,C4,clear,2,Index the markdown files in this folder so I can privately ask questions over them.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29479,225
+C-C4-031,C4,clear,3,Index the markdown files in this folder so I can privately ask questions over them.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29479,208
+C-C4-032,C4,boundary,1,Search my local PDF folder for passages about the warranty terms.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29468,210
+C-C4-032,C4,boundary,2,Search my local PDF folder for passages about the warranty terms.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29470,215
+C-C4-032,C4,boundary,3,Search my local PDF folder for passages about the warranty terms.,local-knowledge,,local-knowledge,local-knowledge,correct,,gpt-5.6-terra,medium,29443,239
+C-C5-033,C5,clear,1,Write user stories and acceptance criteria for a password reset feature.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,29346,172
+C-C5-033,C5,clear,2,Write user stories and acceptance criteria for a password reset feature.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,29347,164
+C-C5-033,C5,clear,3,Write user stories and acceptance criteria for a password reset feature.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,29344,202
+C-C5-034,C5,clear,1,Break this vague feature request down into stories I can estimate.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,29374,213
+C-C5-034,C5,clear,2,Break this vague feature request down into stories I can estimate.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,29389,213
+C-C5-034,C5,clear,3,Break this vague feature request down into stories I can estimate.,requirements,,requirements,requirements,correct,,gpt-5.6-terra,medium,41407,316
+C-C5-035,C5,boundary,1,Check this module against our team's naming and style conventions.,code-standards,code-review,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44465,410
+C-C5-035,C5,boundary,2,Check this module against our team's naming and style conventions.,code-standards,code-review,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44394,348
+C-C5-035,C5,boundary,3,Check this module against our team's naming and style conventions.,code-standards,code-review,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44431,368
+C-C5-036,C5,boundary,1,Set up the coding conventions we should follow across this repo.,code-standards,,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44279,367
+C-C5-036,C5,boundary,2,Set up the coding conventions we should follow across this repo.,code-standards,,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44362,420
+C-C5-036,C5,boundary,3,Set up the coding conventions we should follow across this repo.,code-standards,,code-standards,code-standards,correct,,gpt-5.6-terra,medium,44304,392
+C-C5-037,C5,clear,1,"Plan the cloud infrastructure for deploying this service, including networking and autoscaling.",cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,44225,336
+C-C5-037,C5,clear,2,"Plan the cloud infrastructure for deploying this service, including networking and autoscaling.",cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,44307,384
+C-C5-037,C5,clear,3,"Plan the cloud infrastructure for deploying this service, including networking and autoscaling.",cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,44252,341
+C-C5-038,C5,clear,1,Set up the VPC and load balancer for the app on AWS.,cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,29348,227
+C-C5-038,C5,clear,2,Set up the VPC and load balancer for the app on AWS.,cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,44367,431
+C-C5-038,C5,clear,3,Set up the VPC and load balancer for the app on AWS.,cloud-infra,,cloud-infra,cloud-infra,correct,,gpt-5.6-terra,medium,29372,251
+C-C5-039,C5,boundary,1,Review this diff for bugs before I merge it.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,29532,348
+C-C5-039,C5,boundary,2,Review this diff for bugs before I merge it.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,44478,510
+C-C5-039,C5,boundary,3,Review this diff for bugs before I merge it.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,44586,454
+C-C5-040,C5,boundary,1,Give me feedback on the quality of this pull request.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,29401,286
+C-C5-040,C5,boundary,2,Give me feedback on the quality of this pull request.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,44411,409
+C-C5-040,C5,boundary,3,Give me feedback on the quality of this pull request.,code-review,code-standards,code-review,code-review,correct,,gpt-5.6-terra,medium,41491,435
+C-C6-041,C6,clear,1,Which of my installed plugins fits a task like drafting outreach emails to candidates?,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29579,154
+C-C6-041,C6,clear,2,Which of my installed plugins fits a task like drafting outreach emails to candidates?,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29616,191
+C-C6-041,C6,clear,3,Which of my installed plugins fits a task like drafting outreach emails to candidates?,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29585,160
+C-C6-042,C6,boundary,1,Tell me which pipeline suits this task.,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29557,146
+C-C6-042,C6,boundary,2,Tell me which pipeline suits this task.,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29566,155
+C-C6-042,C6,boundary,3,Tell me which pipeline suits this task.,using-mozg-pipelines,,using-mozg-pipelines,using-mozg-pipelines,correct,,gpt-5.6-terra,medium,29612,201
+C-C6-043,C6,clear,1,What do my notes say about the Q3 pricing decision? Cite the notes you use.,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,29584,224
+C-C6-043,C6,clear,2,What do my notes say about the Q3 pricing decision? Cite the notes you use.,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,29573,208
+C-C6-043,C6,clear,3,What do my notes say about the Q3 pricing decision? Cite the notes you use.,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,41732,342
+C-C6-044,C6,boundary,1,Answer from my vault: when did we decide to move to Postgres?,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,29494,167
+C-C6-044,C6,boundary,2,Answer from my vault: when did we decide to move to Postgres?,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,29567,205
+C-C6-044,C6,boundary,3,Answer from my vault: when did we decide to move to Postgres?,vault-answer,,vault-answer,vault-answer,correct,,gpt-5.6-terra,medium,46886,337
+C-C6-045,C6,clear,1,Which of my other notes ought to point to this one?,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,44577,346
+C-C6-045,C6,clear,2,Which of my other notes ought to point to this one?,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,29579,188
+C-C6-045,C6,clear,3,Which of my other notes ought to point to this one?,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,44592,325
+C-C6-046,C6,clear,1,This note feels isolated. Suggest connections to my other notes.,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,27681,190
+C-C6-046,C6,clear,2,This note feels isolated. Suggest connections to my other notes.,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,44605,340
+C-C6-046,C6,clear,3,This note feels isolated. Suggest connections to my other notes.,vault-connect,,vault-connect,vault-connect,correct,,gpt-5.6-terra,medium,29579,188
+C-C6-047,C6,clear,1,Install our development rules for this project.,init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,29572,204
+C-C6-047,C6,clear,2,Install our development rules for this project.,init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,29556,188
+C-C6-047,C6,clear,3,Install our development rules for this project.,init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,44704,404
+C-C6-048,C6,boundary,1,"Onboard this repo with the coding rules, and set them up globally if possible.",init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,29581,209
+C-C6-048,C6,boundary,2,"Onboard this repo with the coding rules, and set them up globally if possible.",init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,29583,229
+C-C6-048,C6,boundary,3,"Onboard this repo with the coding rules, and set them up globally if possible.",init-rules,,init-rules,init-rules,correct,,gpt-5.6-terra,medium,29648,283

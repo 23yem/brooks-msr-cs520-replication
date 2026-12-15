@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RQ3 System Design</title>
+<style>
+  :root {
+    --bg: #fbfaf8; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368;
+    --border: #d9d6d0; --accent: #2f5fd0; --accent-soft: #e8eefb;
+    --warn: #a15c00; --warn-soft: #fdf1e1; --code-bg: #f3f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151618; --surface: #1d1f22; --text: #e8e8ea; --muted: #a0a4ab;
+      --border: #3a3d42; --accent: #8aa9ff; --accent-soft: #232c42;
+      --warn: #f0b05a; --warn-soft: #3a2c18; --code-bg: #26292d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 36px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 10px; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .86em; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: .83rem; }
+  pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  ul { padding-left: 20px; margin: 6px 0; }
+
+  /* diagram */
+  .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .node { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+  .node.src { fill: var(--accent-soft); stroke: var(--accent); }
+  .node.ext { stroke: var(--warn); stroke-dasharray: 5 3; }
+  .t { fill: var(--text); font: 600 13px -apple-system, "Segoe UI", sans-serif; }
+  .s { fill: var(--muted); font: 11px -apple-system, "Segoe UI", sans-serif; }
+  .gate { fill: var(--warn); font: 600 10.5px -apple-system, "Segoe UI", sans-serif; }
+  .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arrowhead { fill: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+  .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; border: 1.5px solid var(--border); }
+  .sw.src { background: var(--accent-soft); border-color: var(--accent); }
+  .sw.ext { border-color: var(--warn); border-style: dashed; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>RQ3 System Design</h1>
+<p class="lede">Spec implementation detail, coding agent, and post-merge fixes · SpecMine (MSR 2027) · CS520 Final Project</p>
+
+<div class="card">
+  <strong>RQ3:</strong> When a spec leaves implementation choices to the AI agent, does the resulting code need more fixes after merge, and does this differ by agent?
+  <ul>
+    <li><b>H1</b>: Less how-to-build detail → more post-merge fixes and reverts.</li>
+    <li><b>H2</b>: The effect differs by agent (detail × agent).</li>
+    <li><b>H3</b>: Less detail → lower merge rate and more review rounds. This checks for survivorship bias.</li>
+  </ul>
+</div>
+
+<h2>Pipeline</h2>
+<div class="diagram">
+<svg viewBox="0 0 930 340" role="img" aria-label="Pipeline: SpecMine to filter, link, then GitHub miner and spec scoring in parallel, then agent attribution and fix detection, all feeding analysis">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- edges -->
+  <path class="edge" marker-end="url(#ah)" d="M140,180 H158"/>
+  <path class="edge" marker-end="url(#ah)" d="M290,180 H308"/>
+  <path class="edge" marker-end="url(#ah)" d="M440,180 H455 V90 H468"/>
+  <path class="edge" marker-end="url(#ah)" d="M440,180 H455 V270 H468"/>
+  <path class="edge" marker-end="url(#ah)" d="M600,90 H612 V42 H628"/>
+  <path class="edge" marker-end="url(#ah)" d="M600,90 H612 V138 H628"/>
+  <path class="edge" marker-end="url(#ah)" d="M760,42 H772 V168 H788"/>
+  <path class="edge" marker-end="url(#ah)" d="M760,138 H772"/>
+  <path class="edge" marker-end="url(#ah)" d="M600,270 H772 V192 H788"/>
+
+  <!-- nodes -->
+  <rect class="node src" x="10" y="148" width="130" height="64" rx="8"/>
+  <text class="t" x="75" y="176" text-anchor="middle">SpecMine v1.0</text>
+  <text class="s" x="75" y="194" text-anchor="middle">specs · PRs · features</text>
+
+  <rect class="node" x="160" y="148" width="130" height="64" rx="8"/>
+  <text class="t" x="225" y="176" text-anchor="middle">S1 Filter</text>
+  <text class="s" x="225" y="194" text-anchor="middle">merged · code · non-stub</text>
+
+  <rect class="node" x="310" y="148" width="130" height="64" rx="8"/>
+  <text class="t" x="375" y="176" text-anchor="middle">S2 Spec→PR link</text>
+  <text class="s" x="375" y="194" text-anchor="middle">co-change + tiers</text>
+
+  <rect class="node ext" x="470" y="58" width="130" height="64" rx="8"/>
+  <text class="t" x="535" y="86" text-anchor="middle">S3 GitHub miner</text>
+  <text class="s" x="535" y="104" text-anchor="middle">commits · reviews · git</text>
+
+  <rect class="node ext" x="470" y="238" width="130" height="64" rx="8"/>
+  <text class="t" x="535" y="266" text-anchor="middle">S5 Detail scoring</text>
+  <text class="s" x="535" y="284" text-anchor="middle">3 LLMs + 2 humans</text>
+  <text class="gate" x="535" y="320" text-anchor="middle">◆ gate: α ≥ 0.67</text>
+
+  <rect class="node" x="630" y="10" width="130" height="64" rx="8"/>
+  <text class="t" x="695" y="38" text-anchor="middle">S4 Agent ID</text>
+  <text class="s" x="695" y="56" text-anchor="middle">trailers · bots · branch</text>
+  <text class="gate" x="695" y="90" text-anchor="middle">◆ gate: PRs per agent</text>
+
+  <rect class="node" x="630" y="106" width="130" height="64" rx="8"/>
+  <text class="t" x="695" y="134" text-anchor="middle">S6 Fix detection</text>
+  <text class="s" x="695" y="152" text-anchor="middle">30d · keyword + SZZ</text>
+  <text class="gate" x="695" y="186" text-anchor="middle">◆ gate: precision ≥ 0.7</text>
+
+  <rect class="node" x="790" y="148" width="130" height="64" rx="8"/>
+  <text class="t" x="855" y="176" text-anchor="middle">S7 Analysis</text>
+  <text class="s" x="855" y="194" text-anchor="middle">NB GLMM · (1|repo)</text>
+</svg>
+<div class="legend">
+  <span><span class="sw src"></span>Provided dataset</span>
+  <span><span class="sw ext"></span>External API (rate limits / cost)</span>
+  <span><span class="sw"></span>Built by us</span>
+  <span style="color:var(--warn)">◆ go/no-go check</span>
+</div>
+</div>
+<p style="font-size:.88rem;color:var(--muted)">Unit of analysis: one merged PR linked to one spec. Each stage reads from and writes to one DuckDB file and is idempotent. All GitHub and LLM calls are cached on disk.</p>
+
+<h2>Stages</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Stage</th><th>Does</th><th>Key decisions</th></tr>
+  <tr><td>S1 Filter</td><td>Loads SpecMine Parquet; keeps PRs that are merged, have <code>touches_code</code>, and link to a non-scaffold spec</td><td>Drops <code>is_tiny</code>, <code>has_unfilled_placeholder</code>, <code>has_lorem</code>. Merge date ≤ today − 90d so every PR gets a full window. Logs a funnel count at each step.</td></tr>
+  <tr><td>S2 Link</td><td>Spec → PR via <em>co-change</em> (a PR that edits the spec file and also changes code counts as implementing it), plus <code>spec_links</code></td><td>Tier A = co-change + explicit reference; Tier B = co-change only. Robustness check on A only.</td></tr>
+  <tr><td>S3 Mine</td><td>GraphQL: PR author, commits, trailers, reviews, branch. Partial <code>git clone</code> of each repo.</td><td>Batched, cached, resumable. Deleted or private repos are logged.</td></tr>
+  <tr><td>S4 Agent ID</td><td>Labels the agent from bot authors, co-author trailers, PR-body signatures, and branch prefixes</td><td>Conflicting labels → excluded. Agents with fewer than ~30 PRs → "other". 100-PR hand check of precision and recall.</td></tr>
+  <tr><td>S5 Score</td><td>Claude Opus 5.5, GPT (gpt-6-sol), and Gemini 3.8 Flash, run through local CLIs, rate how-detail 0–3 with quoted evidence. Takes the majority, or the median if all three differ.</td><td>Scores the spec <em>as it was at the PR's base commit</em>. Krippendorff α reported. 30 specs stratified across levels, 2 annotators.</td></tr>
+  <tr><td>S6 Fixes</td><td>Finds default-branch commits within 30 days of merge that touch the PR's files</td><td>Primary count = fix-keyword commits whose changed lines trace back to the PR's lines (SZZ). Same-file overlap = robustness. Reverts counted separately. 100-commit precision check.</td></tr>
+  <tr><td>S7 Analysis</td><td>Builds the analysis frame, fits the models, and runs robustness checks</td><td>See below</td></tr>
+</table>
+</div>
+
+<h2>Detail rubric (how to build)</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Score</th><th>Spec says…</th></tr>
+  <tr><td>0</td><td>Goal or user story only; every implementation choice is left to the agent</td></tr>
+  <tr><td>1</td><td>General approach: names a component or library</td></tr>
+  <tr><td>2</td><td>Design: modules, files, data models, interfaces</td></tr>
+  <tr><td>3</td><td>Prescriptive: signatures, schemas, code blocks, step-by-step tasks tied to files</td></tr>
+</table>
+</div>
+<p style="font-size:.88rem;color:var(--muted)">"What to build" detail is a separate control, built from SpecMine flags (<code>has_acceptance_criteria</code>, <code>has_edge_cases</code>, <code>has_gherkin</code>/<code>has_ears</code>). For Kiro specs, score <code>design.md</code> + <code>tasks.md</code>.</p>
+
+<h2>Model</h2>
+<pre><code>fixes_30d ~ how_detail * agent + what_detail + log(spec_words) + log(pr_size)
+          + task_type + complexity + review_rounds + baseline_churn + merge_month
+          + (1 | repo)                                  # negative binomial, glmmTMB</code></pre>
+<ul>
+  <li><b>H1</b>: incidence-rate ratio (IRR) for <code>how_detail</code>. <b>H2</b>: likelihood-ratio test on the interaction, plus per-agent slopes. <b>H3</b>: logistic GLMM on <code>merged</code>, same terms.</li>
+  <li><b>Robustness:</b> 14- and 90-day windows · same-file fixes instead of SZZ · Tier A links only · mean LLM score · repos using ≥2 agents with repo fixed effects</li>
+</ul>
+
+<h2>Risks</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Risk</th><th>Mitigation</th></tr>
+  <tr><td>LLM scoring bias</td><td>Three model families, rubric with anchor examples, quoted evidence, human validation (α)</td></tr>
+  <tr><td>Unlinked / unattributed</td><td>Excluded and reported in the funnel; attribution precision checked by hand</td></tr>
+  <tr><td>Noisy fixes</td><td>Line-level SZZ, baseline-churn control, hand-checked precision</td></tr>
+  <tr><td>Agent selection</td><td>Repo random effect, task and size controls, within-repo subset for repos using ≥2 agents</td></tr>
+  <tr><td>Task complexity</td><td>Task-type and complexity controls; harder tasks may get both more detail and more fixes</td></tr>
+  <tr><td>Small PR layer</td><td>The PR data covers only ~581 repos. Pilot the 500-repo sample first. If too few PRs per agent, H2 becomes exploratory.</td></tr>
+</table>
+</div>
+
+<h2>Build order</h2>
+<ol>
+  <li><b>Pilot</b> S1–S4 on the 500-repo sample → <span style="color:var(--warn)">◆</span> enough attributed PRs per agent?</li>
+  <li><b>Rubric</b> calibration, then human validation and LLM scoring → <span style="color:var(--warn)">◆</span> α ≥ 0.67?</li>
+  <li><b>Full mining</b> S3 over all surviving repos</li>
+  <li><b>Fix detection</b> S6 → <span style="color:var(--warn)">◆</span> precision ≥ 0.7?</li>
+  <li><b>Analysis</b> and the 4-page MSR write-up</li>
+</ol>
+<p style="font-size:.85rem;color:var(--muted)">Stack: Python 3.12 (DuckDB, Polars, PyDriller, httpx, vendor LLM SDKs) · R (glmmTMB, emmeans, DHARMa) · Makefile with one target per stage.</p>
+
+</main>
+</body>
+</html>

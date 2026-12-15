@@ -1,0 +1,6 @@
+langdetect==1.0.9
+textstat==0.7.13
+markdown-it-py==4.2.0
+numpy==2.5.4
+matplotlib==3.11.2
+duckdb==2.0.0

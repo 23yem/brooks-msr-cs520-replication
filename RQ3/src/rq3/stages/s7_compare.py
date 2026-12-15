@@ -1,0 +1,165 @@
+"""S7: included vs excluded PRs (external validity, #12) -> reports/included_vs_excluded.md.
+
+The frame keeps only PRs with one named agent (S4); unknown and conflict PRs are
+dropped. This compares the two groups on everything else that could matter, using
+standardized mean differences (SMD, gate `gates.max_smd`). The population is every PR
+that survives the funnel up to the agent filter: pr_spec_bundle with traceable
+history (pr_fixes). Skewed counts are compared on the log1p scale (D14); each level
+of a categorical variable gets its own SMD on its 0/1 indicator.
+Writes no tables.
+"""
+from __future__ import annotations
+
+import math
+from collections import Counter
+from datetime import date
+
+from rq3.config import Config
+from rq3.sampling import standardized_mean_difference
+from rq3.stages.s0_profile import _md_table
+
+POP_SQL = """
+select b.repo_name, b.pr_number,
+       a.agent not in ('unknown', 'conflict') as included, a.agent,
+       b.spec_words, c.additions + c.deletions as pr_churn, c.sdd_tool,
+       coalesce(r.repo_language, '(none)') as language, t.n_entries as repo_files,
+       r.repo_size_kb, c.n_prs_in_repo,
+       -- months since Jan 2025, so merge month is one numeric variable
+       (year(c.merged_at) - 2025) * 12 + month(c.merged_at) - 1 as merge_month
+from pr_spec_bundle b
+join pr_fixes using (repo_name, pr_number)
+join pr_agent a using (repo_name, pr_number)
+join pr_candidates c using (repo_name, pr_number)
+left join (select repo_name, any_value(repo_language) as repo_language,
+                  any_value(repo_size_kb) as repo_size_kb
+           from raw_spec_files group by 1) r using (repo_name)
+left join raw_repo_trees t using (repo_name)
+"""
+
+# (column, label, log1p?)
+NUMERIC = [
+    ("spec_words", "spec words", True),
+    ("pr_churn", "PR churn (lines added + deleted)", True),
+    ("repo_files", "repo size (files in tree)", True),
+    ("repo_size_kb", "repo size (KB)", True),
+    ("n_prs_in_repo", "SpecMine PRs in repo", True),
+    ("merge_month", "merge month (months since 2025-01)", False),
+]
+
+
+def _smd(a: list[float], b: list[float]) -> float:
+    """SMD, or NaN when a group is empty (e.g. no conflict PRs in a smoke run)."""
+    return standardized_mean_difference(a, b) if a and b else math.nan
+
+
+def _median(xs: list[float]) -> float | None:
+    if not xs:
+        return None
+    s = sorted(xs)
+    m = len(s) // 2
+    return s[m] if len(s) % 2 else (s[m - 1] + s[m]) / 2
+
+
+def numeric_row(inc: list, exc: list, log: bool) -> tuple:
+    """(median incl, median excl, n missing, SMD); SMD on log1p when `log`."""
+    i = [x for x in inc if x is not None]
+    e = [x for x in exc if x is not None]
+    f = math.log1p if log else float
+    smd = _smd([f(x) for x in i], [f(x) for x in e])
+    return _median(i), _median(e), len(inc) + len(exc) - len(i) - len(e), smd
+
+
+def categorical_rows(inc: list, exc: list, top: int) -> list[tuple]:
+    """(level, % incl, % excl, SMD) per level. top > 0 keeps the `top` most common
+    levels overall and pools the rest as '(other)'."""
+    counts = Counter(inc + exc)
+    keep = {k for k, _ in counts.most_common(top)} if top else set(counts)
+    def lump(xs):
+        return [x if x in keep else "(other)" for x in xs]
+    inc, exc = lump(inc), lump(exc)
+    n = Counter(inc + exc)
+    levels = sorted(n, key=lambda v: (v == "(other)", -n[v], v))
+    out = []
+    for lv in levels:
+        a = [float(x == lv) for x in inc]
+        b = [float(x == lv) for x in exc]
+        out.append((lv, 100 * sum(a) / len(a) if a else math.nan,
+                    100 * sum(b) / len(b) if b else math.nan, _smd(a, b)))
+    return out
+
+
+def _fmt(v: float | None) -> str:
+    if v is None or math.isnan(v):
+        return "–"
+    return f"{v:,.0f}" if float(v).is_integer() or abs(v) >= 100 else f"{v:,.1f}"
+
+
+def _pct(v: float) -> str:
+    return "–" if math.isnan(v) else f"{v:.1f}"
+
+
+def run(cfg: Config, con) -> None:
+    gate = float(cfg["gates"]["max_smd"])
+    categorical = [("sdd_tool", "SDD tool", 0),
+                   ("language", "repo language", int(cfg["compare"]["top_languages"]))]
+    cur = con.execute(POP_SQL)
+    cols = [d[0] for d in cur.description]
+    rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+    inc = [r for r in rows if r["included"]]
+    groups = {"excluded (all)": [r for r in rows if not r["included"]],
+              "unknown": [r for r in rows if r["agent"] == "unknown"],
+              "conflict": [r for r in rows if r["agent"] == "conflict"]}
+
+    def flag(s):
+        if math.isnan(s):
+            return "n/a"
+        return f"**{s:.2f}**" if s >= gate else f"{s:.2f}"
+
+    def n_repos(rs):
+        return len({r["repo_name"] for r in rs})
+
+    def top_share(rs):
+        if not rs:
+            return "–"
+        name, k = Counter(r["repo_name"] for r in rs).most_common(1)[0]
+        return f"{name} ({100 * k / len(rs):.0f}%)"
+
+    out = [f"# Included vs excluded PRs\n\nGenerated by `make compare` on {date.today()} (#12).\n",
+           "Included = one named agent (S4). Excluded = `unknown` (no agent evidence) or "
+           "`conflict` (several agents). Population: PRs in `pr_spec_bundle` with traceable "
+           "history (`pr_fixes`), i.e. everything the frame would keep apart from the agent "
+           f"filter. SMD = |mean difference| / pooled SD; **bold** = SMD ≥ {gate} "
+           "(`gates.max_smd`). Counts are compared on the log1p scale; medians are raw.\n",
+           _md_table(["group", "PRs", "repos", "largest repo (share of PRs)"],
+                     [(g, len(rs), n_repos(rs), top_share(rs))
+                      for g, rs in [("included", inc), *groups.items()]]), ""]
+
+    exc = groups["excluded (all)"]
+    num, big = [], []
+    for col, label, log in NUMERIC:
+        mi, me, miss, smd = numeric_row([r[col] for r in inc], [r[col] for r in exc], log)
+        s_unk = numeric_row([r[col] for r in inc], [r[col] for r in groups["unknown"]], log)[3]
+        s_con = numeric_row([r[col] for r in inc], [r[col] for r in groups["conflict"]], log)[3]
+        num.append((label + (" (log1p)" if log else ""), _fmt(mi), _fmt(me), flag(smd),
+                    flag(s_unk), flag(s_con), miss))
+        if smd >= gate:
+            big.append(label)
+    out += ["## Numeric\n", _md_table(
+        ["variable", "median incl.", "median excl.", "SMD incl. vs excl.", "SMD vs unknown",
+         "SMD vs conflict", "missing"], num), ""]
+
+    for col, label, top in categorical:
+        rs = categorical_rows([r[col] for r in inc], [r[col] for r in exc], top)
+        big += [f"{label}={lv}" for lv, _, _, smd in rs if smd >= gate]
+        out += [f"## {label}\n", _md_table(
+            ["level", "% incl.", "% excl.", "SMD"],
+            [(lv, _pct(a), _pct(b), flag(s)) for lv, a, b, s in rs]), ""]
+
+    out += ["## Summary\n",
+            (f"{len(big)} comparisons exceed SMD {gate}: " + "; ".join(big) + ".") if big
+            else f"No comparison exceeds SMD {gate}.", ""]
+
+    dest = cfg.path("reports") / "included_vs_excluded.md"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(out))
+    print(f"  wrote {dest} ({len(inc)} included, {len(exc)} excluded)")

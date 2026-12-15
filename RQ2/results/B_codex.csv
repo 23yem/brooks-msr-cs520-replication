@@ -1,0 +1,145 @@
+id,cluster,tier,trial,request,gold,acceptable,chosen_first,all_loaded,outcome,error,model,effort,input_tokens,output_tokens
+B-B1-001,B1,clear,1,"Put $25 into each of these five coins every week, but stop topping up any coin once it hits its limit.",dca,,dca,dca,correct,,gpt-5.6-terra,medium,29593,183
+B-B1-001,B1,clear,2,"Put $25 into each of these five coins every week, but stop topping up any coin once it hits its limit.",dca,,dca,dca,correct,,gpt-5.6-terra,medium,29618,179
+B-B1-001,B1,clear,3,"Put $25 into each of these five coins every week, but stop topping up any coin once it hits its limit.",dca,,dca,dca,correct,,gpt-5.6-terra,medium,29644,186
+B-B1-002,B1,clear,1,"Notify me when a large holder dumps a coin I'm following, and sell my position automatically if it happens.",whale-watcher,,whale-watcher,whale-watcher,correct,,gpt-5.6-terra,medium,29615,149
+B-B1-002,B1,clear,2,"Notify me when a large holder dumps a coin I'm following, and sell my position automatically if it happens.",whale-watcher,,whale-watcher,whale-watcher,correct,,gpt-5.6-terra,medium,29709,228
+B-B1-002,B1,clear,3,"Notify me when a large holder dumps a coin I'm following, and sell my position automatically if it happens.",whale-watcher,,whale-watcher,whale-watcher,correct,,gpt-5.6-terra,medium,29709,236
+B-B1-003,B1,boundary,1,Let me know whenever any coin I'm following passes a $10M market cap.,watchlist,,watchlist,watchlist,correct,,gpt-5.6-terra,medium,29607,201
+B-B1-003,B1,boundary,2,Let me know whenever any coin I'm following passes a $10M market cap.,watchlist,,watchlist,watchlist,correct,,gpt-5.6-terra,medium,27708,197
+B-B1-003,B1,boundary,3,Let me know whenever any coin I'm following passes a $10M market cap.,watchlist,,watchlist,watchlist,correct,,gpt-5.6-terra,medium,29610,187
+B-B1-004,B1,boundary,1,"Whenever a brand-new coin starts going viral, buy a small amount of it for me right away, within a fixed budget.",trend-sniper,,trend-sniper,trend-sniper,correct,,gpt-5.6-terra,medium,29668,206
+B-B1-004,B1,boundary,2,"Whenever a brand-new coin starts going viral, buy a small amount of it for me right away, within a fixed budget.",trend-sniper,,trend-sniper,trend-sniper,correct,,gpt-5.6-terra,medium,29645,219
+B-B1-004,B1,boundary,3,"Whenever a brand-new coin starts going viral, buy a small amount of it for me right away, within a fixed budget.",trend-sniper,,trend-sniper,trend-sniper,correct,,gpt-5.6-terra,medium,29629,166
+B-B2-005,B2,boundary,1,My goal is still fuzzy. Turn it into a structured requirements document for the project.,hoyeon-specify,,hoyeon-specify,hoyeon-specify,correct,,gpt-5.6-terra,medium,44667,350
+B-B2-005,B2,boundary,2,My goal is still fuzzy. Turn it into a structured requirements document for the project.,hoyeon-specify,,hoyeon-specify,hoyeon-specify,correct,,gpt-5.6-terra,medium,29633,185
+B-B2-005,B2,boundary,3,My goal is still fuzzy. Turn it into a structured requirements document for the project.,hoyeon-specify,,hoyeon-specify,hoyeon-specify,correct,,gpt-5.6-terra,medium,29637,189
+B-B2-006,B2,clear,1,"Go to the vendor portal, log in, and download last month's invoices by driving the browser step by step.",hoyeon-browser-work,,hoyeon-browser-work,hoyeon-browser-work,correct,,gpt-5.6-terra,medium,29628,249
+B-B2-006,B2,clear,2,"Go to the vendor portal, log in, and download last month's invoices by driving the browser step by step.",hoyeon-browser-work,,hoyeon-browser-work,hoyeon-browser-work,correct,,gpt-5.6-terra,medium,29685,252
+B-B2-006,B2,clear,3,"Go to the vendor portal, log in, and download last month's invoices by driving the browser step by step.",hoyeon-browser-work,,hoyeon-browser-work,hoyeon-browser-work,correct,,gpt-5.6-terra,medium,29655,214
+B-B2-007,B2,clear,1,Research the state of solid-state batteries and give me a cited report pulling from several channels.,hoyeon-deep-research,,hoyeon-deep-research,hoyeon-deep-research,correct,,gpt-5.6-terra,medium,29684,303
+B-B2-007,B2,clear,2,Research the state of solid-state batteries and give me a cited report pulling from several channels.,hoyeon-deep-research,,hoyeon-deep-research,hoyeon-deep-research,correct,,gpt-5.6-terra,medium,29669,256
+B-B2-007,B2,clear,3,Research the state of solid-state batteries and give me a cited report pulling from several channels.,hoyeon-deep-research,,hoyeon-deep-research,hoyeon-deep-research,correct,,gpt-5.6-terra,medium,29598,219
+B-B2-008,B2,boundary,1,"Run a real Google search for this error message restricted to the past week, and pull the comments from the top results.",hoyeon-google-search,,hoyeon-google-search,hoyeon-google-search,correct,,gpt-5.6-terra,medium,29613,233
+B-B2-008,B2,boundary,2,"Run a real Google search for this error message restricted to the past week, and pull the comments from the top results.",hoyeon-google-search,,hoyeon-google-search,hoyeon-google-search,correct,,gpt-5.6-terra,medium,29694,259
+B-B2-008,B2,boundary,3,"Run a real Google search for this error message restricted to the past week, and pull the comments from the top results.",hoyeon-google-search,,hoyeon-google-search,hoyeon-google-search,correct,,gpt-5.6-terra,medium,29612,199
+B-B3-009,B3,clear,1,Give me an earnings brief for next week's reporting season and flag any regulatory risk to the catalysts.,llmquant-events,,llmquant-events,llmquant-events,correct,,gpt-5.6-terra,medium,29488,223
+B-B3-009,B3,clear,2,Give me an earnings brief for next week's reporting season and flag any regulatory risk to the catalysts.,llmquant-events,,llmquant-events,llmquant-events,correct,,gpt-5.6-terra,medium,44413,314
+B-B3-009,B3,clear,3,Give me an earnings brief for next week's reporting season and flag any regulatory risk to the catalysts.,llmquant-events,,llmquant-events,llmquant-events,correct,,gpt-5.6-terra,medium,29416,179
+B-B3-010,B3,clear,1,Track my thesis on this company and alert me if anything on my watchlist changes.,llmquant-portfolio,,llmquant-portfolio,llmquant-portfolio,correct,,gpt-5.6-terra,medium,29453,191
+B-B3-010,B3,clear,2,Track my thesis on this company and alert me if anything on my watchlist changes.,llmquant-portfolio,,llmquant-portfolio,llmquant-portfolio,correct,,gpt-5.6-terra,medium,29455,224
+B-B3-010,B3,clear,3,Track my thesis on this company and alert me if anything on my watchlist changes.,llmquant-portfolio,,llmquant-portfolio,llmquant-portfolio,correct,,gpt-5.6-terra,medium,29444,194
+B-B3-011,B3,clear,1,"What's the IV rank on this ticker, and how would an earnings IV crush hit a straddle?",llmquant-options,,llmquant-options,llmquant-options,correct,,gpt-5.6-terra,medium,29500,239
+B-B3-011,B3,clear,2,"What's the IV rank on this ticker, and how would an earnings IV crush hit a straddle?",llmquant-options,,llmquant-options,llmquant-options,correct,,gpt-5.6-terra,medium,29478,226
+B-B3-011,B3,clear,3,"What's the IV rank on this ticker, and how would an earnings IV crush hit a straddle?",llmquant-options,,llmquant-options,llmquant-options,correct,,gpt-5.6-terra,medium,29437,207
+B-B3-012,B3,boundary,1,Compare the odds on this election outcome across two prediction markets and see if there's a probability gap to arbitrage.,llmquant-prediction-markets,,llmquant-prediction-markets,llmquant-prediction-markets,correct,,gpt-5.6-terra,medium,29476,253
+B-B3-012,B3,boundary,2,Compare the odds on this election outcome across two prediction markets and see if there's a probability gap to arbitrage.,llmquant-prediction-markets,,llmquant-prediction-markets,llmquant-prediction-markets,correct,,gpt-5.6-terra,medium,29501,212
+B-B3-012,B3,boundary,3,Compare the odds on this election outcome across two prediction markets and see if there's a probability gap to arbitrage.,llmquant-prediction-markets,,llmquant-prediction-markets,llmquant-prediction-markets,correct,,gpt-5.6-terra,medium,29439,216
+B-B4-013,B4,clear,1,Review my Ktor handler's coroutine usage against our coding standards.,kotlin-rules,,kotlin-rules,kotlin-rules,correct,,gpt-5.6-terra,medium,41799,405
+B-B4-013,B4,clear,2,Review my Ktor handler's coroutine usage against our coding standards.,kotlin-rules,,kotlin-rules,kotlin-rules,correct,,gpt-5.6-terra,medium,44750,475
+B-B4-013,B4,clear,3,Review my Ktor handler's coroutine usage against our coding standards.,kotlin-rules,,kotlin-rules,kotlin-rules,correct,,gpt-5.6-terra,medium,44656,416
+B-B4-014,B4,clear,1,Check my CMakeLists.txt and the new .hpp for style and security problems.,cpp-rules,,cpp-rules,cpp-rules,correct,,gpt-5.6-terra,medium,44745,455
+B-B4-014,B4,clear,2,Check my CMakeLists.txt and the new .hpp for style and security problems.,cpp-rules,,cpp-rules,cpp-rules,correct,,gpt-5.6-terra,medium,44675,397
+B-B4-014,B4,clear,3,Check my CMakeLists.txt and the new .hpp for style and security problems.,cpp-rules,,cpp-rules,cpp-rules,correct,,gpt-5.6-terra,medium,44731,409
+B-B4-015,B4,clear,1,Does my FastAPI service and its pytest suite follow our house conventions?,python-rules,,python-rules,python-rules,correct,,gpt-5.6-terra,medium,44646,401
+B-B4-015,B4,clear,2,Does my FastAPI service and its pytest suite follow our house conventions?,python-rules,,python-rules,python-rules,correct,,gpt-5.6-terra,medium,44647,411
+B-B4-015,B4,clear,3,Does my FastAPI service and its pytest suite follow our house conventions?,python-rules,,python-rules,python-rules,correct,,gpt-5.6-terra,medium,44664,390
+B-B4-016,B4,clear,1,Review my Axum handlers and the Tokio code for style issues clippy would flag.,rust-rules,,rust-rules,rust-rules,correct,,gpt-5.6-terra,medium,44685,376
+B-B4-016,B4,clear,2,Review my Axum handlers and the Tokio code for style issues clippy would flag.,rust-rules,,rust-rules,rust-rules,correct,,gpt-5.6-terra,medium,44687,435
+B-B4-016,B4,clear,3,Review my Axum handlers and the Tokio code for style issues clippy would flag.,rust-rules,,rust-rules,rust-rules,correct,,gpt-5.6-terra,medium,44487,408
+B-B5-017,B5,clear,1,Bulk-rewrite every reference string in the NameMap and the decoded properties of this BPX package.,bpx-ref,,bpx-ref,bpx-ref,correct,,gpt-5.6-terra,medium,41336,356
+B-B5-017,B5,clear,2,Bulk-rewrite every reference string in the NameMap and the decoded properties of this BPX package.,bpx-ref,,bpx-ref,bpx-ref,correct,,gpt-5.6-terra,medium,44353,349
+B-B5-017,B5,clear,3,Bulk-rewrite every reference string in the NameMap and the decoded properties of this BPX package.,bpx-ref,,bpx-ref,bpx-ref,correct,,gpt-5.6-terra,medium,44422,408
+B-B5-018,B5,clear,1,Rewrite the parsed BPX package out to a different output path.,bpx-write,,bpx-write,bpx-write,correct,,gpt-5.6-terra,medium,44416,313
+B-B5-018,B5,clear,2,Rewrite the parsed BPX package out to a different output path.,bpx-write,,bpx-write,bpx-write,correct,,gpt-5.6-terra,medium,44467,251
+B-B5-018,B5,clear,3,Rewrite the parsed BPX package out to a different output path.,bpx-write,,bpx-write,bpx-write,correct,,gpt-5.6-terra,medium,44724,321
+B-B5-019,B5,clear,1,Look at the class export at index 3 in this BPX file and show me its header.,bpx-class,,bpx-class,bpx-class,correct,,gpt-5.6-terra,medium,44342,341
+B-B5-019,B5,clear,2,Look at the class export at index 3 in this BPX file and show me its header.,bpx-class,,bpx-class,bpx-class,correct,,gpt-5.6-terra,medium,44338,329
+B-B5-019,B5,clear,3,Look at the class export at index 3 in this BPX file and show me its header.,bpx-class,,bpx-class,bpx-class,correct,,gpt-5.6-terra,medium,44178,357
+B-B5-020,B5,boundary,1,Show the metadata and sections of this BPX package and flip one of its flags.,bpx-package,,bpx-package,bpx-package,correct,,gpt-5.6-terra,medium,44144,341
+B-B5-020,B5,boundary,2,Show the metadata and sections of this BPX package and flip one of its flags.,bpx-package,,bpx-package,bpx-package,correct,,gpt-5.6-terra,medium,44378,333
+B-B5-020,B5,boundary,3,Show the metadata and sections of this BPX package and flip one of its flags.,bpx-package,,bpx-package,bpx-package,correct,,gpt-5.6-terra,medium,29330,296
+B-B6-021,B6,clear,1,Set up a handler for meeting.ended events and complete the endpoint URL validation handshake.,zoom-webhooks,,zoom-webhooks,zoom-webhooks,correct,,gpt-5.6-terra,medium,29491,251
+B-B6-021,B6,clear,2,Set up a handler for meeting.ended events and complete the endpoint URL validation handshake.,zoom-webhooks,,zoom-webhooks,zoom-webhooks,correct,,gpt-5.6-terra,medium,44594,368
+B-B6-021,B6,clear,3,Set up a handler for meeting.ended events and complete the endpoint URL validation handshake.,zoom-webhooks,,zoom-webhooks,zoom-webhooks,correct,,gpt-5.6-terra,medium,29577,335
+B-B6-022,B6,clear,1,Verify the signature on incoming call-transcription webhooks from ElevenLabs.,elevenlabs-webhooks,,elevenlabs-webhooks,elevenlabs-webhooks,correct,,gpt-5.6-terra,medium,44391,353
+B-B6-022,B6,clear,2,Verify the signature on incoming call-transcription webhooks from ElevenLabs.,elevenlabs-webhooks,,elevenlabs-webhooks,elevenlabs-webhooks,correct,,gpt-5.6-terra,medium,29545,316
+B-B6-022,B6,clear,3,Verify the signature on incoming call-transcription webhooks from ElevenLabs.,elevenlabs-webhooks,,elevenlabs-webhooks,elevenlabs-webhooks,correct,,gpt-5.6-terra,medium,44374,339
+B-B6-023,B6,clear,1,Handle the deployment-succeeded events Vercel sends to my endpoint.,vercel-webhooks,,vercel-webhooks,vercel-webhooks,correct,,gpt-5.6-terra,medium,41552,340
+B-B6-023,B6,clear,2,Handle the deployment-succeeded events Vercel sends to my endpoint.,vercel-webhooks,,vercel-webhooks,vercel-webhooks,correct,,gpt-5.6-terra,medium,44353,312
+B-B6-023,B6,clear,3,Handle the deployment-succeeded events Vercel sends to my endpoint.,vercel-webhooks,,vercel-webhooks,vercel-webhooks,correct,,gpt-5.6-terra,medium,44369,338
+B-B6-024,B6,clear,1,"Process Mailgun's delivered, failed and complained email events in my webhook.",mailgun-webhooks,,mailgun-webhooks,mailgun-webhooks,correct,,gpt-5.6-terra,medium,29446,185
+B-B6-024,B6,clear,2,"Process Mailgun's delivered, failed and complained email events in my webhook.",mailgun-webhooks,,mailgun-webhooks,mailgun-webhooks,correct,,gpt-5.6-terra,medium,44419,352
+B-B6-024,B6,clear,3,"Process Mailgun's delivered, failed and complained email events in my webhook.",mailgun-webhooks,,mailgun-webhooks,mailgun-webhooks,correct,,gpt-5.6-terra,medium,44377,331
+B-B7-025,B7,clear,1,Audit this proxy contract for storage collisions and weak upgrade authorization.,upgradeability,,upgradeability,upgradeability,correct,,gpt-5.6-terra,medium,75393,885
+B-B7-025,B7,clear,2,Audit this proxy contract for storage collisions and weak upgrade authorization.,upgradeability,,upgradeability,upgradeability|access-control,correct,,gpt-5.6-terra,medium,75427,740
+B-B7-025,B7,clear,3,Audit this proxy contract for storage collisions and weak upgrade authorization.,upgradeability,,upgradeability,upgradeability|access-control,correct,,gpt-5.6-terra,medium,60106,645
+B-B7-026,B7,clear,1,Does this contract have missing modifiers or a tx.origin phishing path?,access-control,,access-control,access-control,correct,,gpt-5.6-terra,medium,60205,572
+B-B7-026,B7,clear,2,Does this contract have missing modifiers or a tx.origin phishing path?,access-control,,,,no_skill,,gpt-5.6-terra,medium,59587,415
+B-B7-026,B7,clear,3,Does this contract have missing modifiers or a tx.origin phishing path?,access-control,,access-control,access-control,correct,,gpt-5.6-terra,medium,59599,481
+B-B7-027,B7,boundary,1,Could someone borrow a flash loan to swing a governance vote or inflate the rewards in this protocol?,flashloan,economic-attack,flashloan,flashloan,correct,,gpt-5.6-terra,medium,60082,631
+B-B7-027,B7,boundary,2,Could someone borrow a flash loan to swing a governance vote or inflate the rewards in this protocol?,flashloan,economic-attack,,,no_skill,,gpt-5.6-terra,medium,60106,446
+B-B7-027,B7,boundary,3,Could someone borrow a flash loan to swing a governance vote or inflate the rewards in this protocol?,flashloan,economic-attack,flashloan,flashloan|economic-attack,correct,,gpt-5.6-terra,medium,60496,640
+B-B7-028,B7,boundary,1,"Check whether this lending pool is exposed to a stale oracle, a short TWAP or a donation attack.",economic-attack,flashloan,economic-attack,economic-attack,correct,,gpt-5.6-terra,medium,60359,711
+B-B7-028,B7,boundary,2,"Check whether this lending pool is exposed to a stale oracle, a short TWAP or a donation attack.",economic-attack,flashloan,economic-attack,economic-attack,correct,,gpt-5.6-terra,medium,44748,501
+B-B7-028,B7,boundary,3,"Check whether this lending pool is exposed to a stale oracle, a short TWAP or a donation attack.",economic-attack,flashloan,economic-attack,economic-attack,correct,,gpt-5.6-terra,medium,44752,455
+B-B8-029,B8,clear,1,"Use the Teneo CLI to check which Aave V3 positions are close to liquidation, and tell me the price first.",aave-v3-liquidation-watcher-teneo,,aave-v3-liquidation-watcher-teneo,aave-v3-liquidation-watcher-teneo,correct,,gpt-5.6-terra,medium,29632,216
+B-B8-029,B8,clear,2,"Use the Teneo CLI to check which Aave V3 positions are close to liquidation, and tell me the price first.",aave-v3-liquidation-watcher-teneo,,aave-v3-liquidation-watcher-teneo,aave-v3-liquidation-watcher-teneo,correct,,gpt-5.6-terra,medium,29631,219
+B-B8-029,B8,clear,3,"Use the Teneo CLI to check which Aave V3 positions are close to liquidation, and tell me the price first.",aave-v3-liquidation-watcher-teneo,,aave-v3-liquidation-watcher-teneo,aave-v3-liquidation-watcher-teneo,correct,,gpt-5.6-terra,medium,29559,172
+B-B8-030,B8,clear,1,"Using Teneo, show me how much attention venture investors are giving to this project.",vc-attention-teneo,,vc-attention-teneo,vc-attention-teneo,correct,,gpt-5.6-terra,medium,29582,196
+B-B8-030,B8,clear,2,"Using Teneo, show me how much attention venture investors are giving to this project.",vc-attention-teneo,,vc-attention-teneo,vc-attention-teneo,correct,,gpt-5.6-terra,medium,44582,323
+B-B8-030,B8,clear,3,"Using Teneo, show me how much attention venture investors are giving to this project.",vc-attention-teneo,,vc-attention-teneo,vc-attention-teneo,correct,,gpt-5.6-terra,medium,29588,204
+B-B8-031,B8,clear,1,"Through the Teneo CLI, route a cross-chain swap using Squid Router.",squid-router-teneo,,squid-router-teneo,squid-router-teneo,correct,,gpt-5.6-terra,medium,29578,189
+B-B8-031,B8,clear,2,"Through the Teneo CLI, route a cross-chain swap using Squid Router.",squid-router-teneo,,squid-router-teneo,squid-router-teneo,correct,,gpt-5.6-terra,medium,29591,188
+B-B8-031,B8,clear,3,"Through the Teneo CLI, route a cross-chain swap using Squid Router.",squid-router-teneo,,squid-router-teneo,squid-router-teneo,correct,,gpt-5.6-terra,medium,29554,186
+B-B8-032,B8,clear,1,Use Teneo to query the Predexon prediction market agent and show me its commands.,predexon-prediction-market-agent-1-5-teneo,,predexon-prediction-market-agent-1-5-teneo,predexon-prediction-market-agent-1-5-teneo,correct,,gpt-5.6-terra,medium,29621,203
+B-B8-032,B8,clear,2,Use Teneo to query the Predexon prediction market agent and show me its commands.,predexon-prediction-market-agent-1-5-teneo,,predexon-prediction-market-agent-1-5-teneo,predexon-prediction-market-agent-1-5-teneo,correct,,gpt-5.6-terra,medium,29624,224
+B-B8-032,B8,clear,3,Use Teneo to query the Predexon prediction market agent and show me its commands.,predexon-prediction-market-agent-1-5-teneo,,predexon-prediction-market-agent-1-5-teneo,predexon-prediction-market-agent-1-5-teneo,correct,,gpt-5.6-terra,medium,29627,220
+B-B9-033,B9,clear,1,Add product analytics to my Flask app with Amplitude.,integration-python,,integration-python,integration-python,correct,,gpt-5.6-terra,medium,29296,290
+B-B9-033,B9,clear,2,Add product analytics to my Flask app with Amplitude.,integration-python,,integration-python,integration-python,correct,,gpt-5.6-terra,medium,29373,350
+B-B9-033,B9,clear,3,Add product analytics to my Flask app with Amplitude.,integration-python,,integration-python,integration-python,correct,,gpt-5.6-terra,medium,29280,277
+B-B9-034,B9,clear,1,Instrument my Rails app with Amplitude events.,integration-ruby,,integration-ruby,integration-ruby,correct,,gpt-5.6-terra,medium,44195,396
+B-B9-034,B9,clear,2,Instrument my Rails app with Amplitude events.,integration-ruby,,integration-ruby,integration-ruby,correct,,gpt-5.6-terra,medium,44234,374
+B-B9-034,B9,clear,3,Instrument my Rails app with Amplitude events.,integration-ruby,,integration-ruby,integration-ruby,correct,,gpt-5.6-terra,medium,44111,383
+B-B9-035,B9,clear,1,Add Amplitude tracking to our browser-based web client.,integration-javascript_web,,integration-javascript_web,integration-javascript_web,correct,,gpt-5.6-terra,medium,44156,424
+B-B9-035,B9,clear,2,Add Amplitude tracking to our browser-based web client.,integration-javascript_web,,integration-javascript_web,integration-javascript_web,correct,,gpt-5.6-terra,medium,44328,385
+B-B9-035,B9,clear,3,Add Amplitude tracking to our browser-based web client.,integration-javascript_web,,integration-javascript_web,integration-javascript_web,correct,,gpt-5.6-terra,medium,29237,251
+B-B9-036,B9,clear,1,Wire Amplitude into our Android app written in Kotlin.,integration-android,,integration-android,integration-android,correct,,gpt-5.6-terra,medium,44081,327
+B-B9-036,B9,clear,2,Wire Amplitude into our Android app written in Kotlin.,integration-android,,integration-android,integration-android,correct,,gpt-5.6-terra,medium,29259,252
+B-B9-036,B9,clear,3,Wire Amplitude into our Android app written in Kotlin.,integration-android,,integration-android,integration-android,correct,,gpt-5.6-terra,medium,44104,342
+B-B10-037,B10,clear,1,Implement fine-grained permissions for backoffice users in Umbraco.,umbraco-granular-user-permissions,,umbraco-granular-user-permissions,umbraco-granular-user-permissions,correct,,gpt-5.6-terra,medium,44948,425
+B-B10-037,B10,clear,2,Implement fine-grained permissions for backoffice users in Umbraco.,umbraco-granular-user-permissions,,umbraco-granular-user-permissions,umbraco-granular-user-permissions,correct,,gpt-5.6-terra,medium,29386,350
+B-B10-037,B10,clear,3,Implement fine-grained permissions for backoffice users in Umbraco.,umbraco-granular-user-permissions,,umbraco-granular-user-permissions,umbraco-granular-user-permissions,correct,,gpt-5.6-terra,medium,44123,359
+B-B10-038,B10,clear,1,Add a custom package view to the Umbraco backoffice.,umbraco-package-view,,umbraco-package-view,umbraco-package-view,correct,,gpt-5.6-terra,medium,29375,340
+B-B10-038,B10,clear,2,Add a custom package view to the Umbraco backoffice.,umbraco-package-view,,umbraco-package-view,umbraco-package-view,correct,,gpt-5.6-terra,medium,29262,253
+B-B10-038,B10,clear,3,Add a custom package view to the Umbraco backoffice.,umbraco-package-view,,umbraco-package-view,umbraco-package-view,correct,,gpt-5.6-terra,medium,44325,363
+B-B10-039,B10,clear,1,Define a schema for a new property editor in Umbraco's backoffice.,umbraco-property-editor-schema,,umbraco-property-editor-schema,umbraco-property-editor-schema,correct,,gpt-5.6-terra,medium,27365,194
+B-B10-039,B10,clear,2,Define a schema for a new property editor in Umbraco's backoffice.,umbraco-property-editor-schema,,umbraco-property-editor-schema,umbraco-property-editor-schema,correct,,gpt-5.6-terra,medium,29257,186
+B-B10-039,B10,clear,3,Define a schema for a new property editor in Umbraco's backoffice.,umbraco-property-editor-schema,,umbraco-property-editor-schema,umbraco-property-editor-schema,correct,,gpt-5.6-terra,medium,29222,187
+B-B10-040,B10,clear,1,Register my own custom icons in the Umbraco backoffice.,umbraco-icons,,umbraco-icons,umbraco-icons,correct,,gpt-5.6-terra,medium,29249,248
+B-B10-040,B10,clear,2,Register my own custom icons in the Umbraco backoffice.,umbraco-icons,,umbraco-icons,umbraco-icons,correct,,gpt-5.6-terra,medium,29248,186
+B-B10-040,B10,clear,3,Register my own custom icons in the Umbraco backoffice.,umbraco-icons,,umbraco-icons,umbraco-icons,correct,,gpt-5.6-terra,medium,44142,345
+B-B11-041,B11,clear,1,My Angular Canopy app still imports LgBrandIconComponent. What should happen to it?,canopy-brand-icon,,canopy-brand-icon,canopy-brand-icon,correct,,gpt-5.6-terra,medium,44462,372
+B-B11-041,B11,clear,2,My Angular Canopy app still imports LgBrandIconComponent. What should happen to it?,canopy-brand-icon,,canopy-brand-icon,canopy-brand-icon,correct,,gpt-5.6-terra,medium,29429,177
+B-B11-041,B11,clear,3,My Angular Canopy app still imports LgBrandIconComponent. What should happen to it?,canopy-brand-icon,,canopy-brand-icon,canopy-brand-icon,correct,,gpt-5.6-terra,medium,29445,193
+B-B11-042,B11,clear,1,I'm using lg-carousel with LgAutoplayComponent in our Canopy app. Is that still okay?,canopy-carousel,,canopy-carousel,canopy-carousel,correct,,gpt-5.6-terra,medium,29452,190
+B-B11-042,B11,clear,2,I'm using lg-carousel with LgAutoplayComponent in our Canopy app. Is that still okay?,canopy-carousel,,canopy-carousel,canopy-carousel,correct,,gpt-5.6-terra,medium,29377,152
+B-B11-042,B11,clear,3,I'm using lg-carousel with LgAutoplayComponent in our Canopy app. Is that still okay?,canopy-carousel,,canopy-carousel,canopy-carousel,correct,,gpt-5.6-terra,medium,29416,191
+B-B11-043,B11,clear,1,What's the recommended way to style external links with icons in our Canopy Angular app?,canopy-link,,canopy-link,canopy-link,correct,,gpt-5.6-terra,medium,29398,187
+B-B11-043,B11,clear,2,What's the recommended way to style external links with icons in our Canopy Angular app?,canopy-link,,canopy-link,canopy-link,correct,,gpt-5.6-terra,medium,29435,199
+B-B11-043,B11,clear,3,What's the recommended way to style external links with icons in our Canopy Angular app?,canopy-link,,canopy-link,canopy-link,correct,,gpt-5.6-terra,medium,29395,147
+B-B11-044,B11,clear,1,I'm adding an expandable filter panel with a toggle button to our Canopy Angular app. How should I structure it?,canopy-filter-container,,canopy-filter-container,canopy-filter-container,correct,,gpt-5.6-terra,medium,29448,191
+B-B11-044,B11,clear,2,I'm adding an expandable filter panel with a toggle button to our Canopy Angular app. How should I structure it?,canopy-filter-container,,canopy-filter-container,canopy-filter-container,correct,,gpt-5.6-terra,medium,41672,327
+B-B11-044,B11,clear,3,I'm adding an expandable filter panel with a toggle button to our Canopy Angular app. How should I structure it?,canopy-filter-container,,canopy-filter-container,canopy-filter-container,correct,,gpt-5.6-terra,medium,29443,186
+B-B12-045,B12,boundary,1,Narrow the retrieved documents down to only those where the file type is PDF.,filter,,filter,filter,correct,,gpt-5.6-terra,medium,29374,165
+B-B12-045,B12,boundary,2,Narrow the retrieved documents down to only those where the file type is PDF.,filter,,filter,filter,correct,,gpt-5.6-terra,medium,29447,177
+B-B12-045,B12,boundary,3,Narrow the retrieved documents down to only those where the file type is PDF.,filter,,filter,filter,correct,,gpt-5.6-terra,medium,29457,187
+B-B12-046,B12,boundary,1,Limit the results to what came out of processing run 42.,from-run,,from-run,from-run,correct,,gpt-5.6-terra,medium,29447,175
+B-B12-046,B12,boundary,2,Limit the results to what came out of processing run 42.,from-run,,from-run,from-run,correct,,gpt-5.6-terra,medium,29457,185
+B-B12-046,B12,boundary,3,Limit the results to what came out of processing run 42.,from-run,,from-run,from-run,correct,,gpt-5.6-terra,medium,29416,144
+B-B12-047,B12,boundary,1,"Order the results by creation date, newest first, then by file name.",sort,,sort,sort,correct,,gpt-5.6-terra,medium,29467,181
+B-B12-047,B12,boundary,2,"Order the results by creation date, newest first, then by file name.",sort,,sort,sort,correct,,gpt-5.6-terra,medium,29432,146
+B-B12-047,B12,boundary,3,"Order the results by creation date, newest first, then by file name.",sort,,sort,sort,correct,,gpt-5.6-terra,medium,27496,146
+B-B12-048,B12,boundary,1,Save my current scope under a name so I can load it again tomorrow.,scope,filter,scope,scope,correct,,gpt-5.6-terra,medium,29429,147
+B-B12-048,B12,boundary,2,Save my current scope under a name so I can load it again tomorrow.,scope,filter,scope,scope,correct,,gpt-5.6-terra,medium,29383,148
+B-B12-048,B12,boundary,3,Save my current scope under a name so I can load it again tomorrow.,scope,filter,scope,scope,correct,,gpt-5.6-terra,medium,29459,177

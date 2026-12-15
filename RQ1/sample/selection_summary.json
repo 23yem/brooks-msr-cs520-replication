@@ -1,0 +1,64 @@
+{
+  "revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "selection_sql": "SELECT * FROM candidates WHERE usable_text AND valid_date_order\n            QUALIFY row_number() OVER(PARTITION BY month\n                ORDER BY md5('CS520_RQ1_20261030|'||file_sha),file_sha)<=1000",
+  "eligible_n": 219270,
+  "selected_n": 9643,
+  "repositories_n": 6325,
+  "flagged_cases_n": 18,
+  "flagged_text_n": 1,
+  "flagged_date_n": 17,
+  "monthly": [
+    {
+      "month": "2025-10",
+      "n": 643
+    },
+    {
+      "month": "2025-11",
+      "n": 1000
+    },
+    {
+      "month": "2025-12",
+      "n": 1000
+    },
+    {
+      "month": "2026-01",
+      "n": 1000
+    },
+    {
+      "month": "2026-02",
+      "n": 1000
+    },
+    {
+      "month": "2026-03",
+      "n": 1000
+    },
+    {
+      "month": "2026-04",
+      "n": 1000
+    },
+    {
+      "month": "2026-05",
+      "n": 1000
+    },
+    {
+      "month": "2026-06",
+      "n": 1000
+    },
+    {
+      "month": "2026-07",
+      "n": 1000
+    }
+  ],
+  "files": {
+    "sample/selection_manifest.csv": {
+      "sha256": "f5658d14bd53bfffec2708c563e4e07a031f7ca80d509fca009ce6eaf9020128"
+    },
+    "sample/skills.parquet": {
+      "sha256": "b435dd522872ebeab4567fcf0022bb4149d39513cb34fb351f2a3985fbf58680"
+    },
+    "sample/flagged_english_cases.csv": {
+      "sha256": "634d2f0a754c41c3c53e2b20ed629432186eca9943a339cdb87697a186901ee4"
+    }
+  },
+  "selection_membership_sha256": "e380b9550c36062f648d2f7a17f8a5c45a5f6c4aff865181ed6340381ba6ccb6"
+}

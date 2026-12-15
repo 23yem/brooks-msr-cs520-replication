@@ -1,0 +1,104 @@
+# Single source of truth for paths, thresholds, and model choices.
+# Anything that changes a result belongs here, not hard-coded in a stage.
+
+paths:
+  raw: data/raw              # Parquet tables from Hugging Face (gitignored)
+  db: data/rq3.duckdb        # every stage reads/writes tables here (gitignored)
+  cache: data/cache          # GitHub + LLM response cache (gitignored)
+  clones: data/clones        # partial git clones for SZZ (gitignored)
+  reports: reports           # small, committed outputs (funnel, profiles)
+  annotation: annotation     # committed human labels + sample manifests
+
+dataset:
+  hf_repo: ShyAgarwal/specmine
+  snapshot: "2026-07-11"     # SpecMine crawl cutoff
+  tables:                    # downloaded by `make download`
+    - pull_requests
+    - pr_files
+    - spec_files
+    - spec_content_features
+    - spec_links
+    - kiro_files
+    - openspec_artifact_files
+    - openspec_code_refs
+    - repo_trees
+
+filter:
+  # We mine fixes ourselves, so the window is measured against the mining date,
+  # not the SpecMine snapshot.
+  mining_date: "2026-11-07"
+  min_followup_days: 90      # PR must have merged at least this long before mining_date
+  drop_flags: [is_tiny, has_unfilled_placeholder, has_lorem]
+
+agent:
+  min_prs_per_agent: 30      # agents below this are pooled into "other"
+
+scoring:
+  # Scoring runs through the local CLIs on our subscription usage: no API keys.
+  # Each call runs in an empty temp dir so repo files (AGENTS.md, CLAUDE.md) can't
+  # leak into the prompt. Sampling params (temperature) aren't settable via the
+  # CLIs; reproducibility comes from the response cache + recorded model/CLI version.
+  scale: [0, 1, 2, 3]
+  models:
+    - {name: claude, cli: claude, model: claude-sonnet-5-5, effort: low}   # Sonnet, not Opus: subscription quota (D18)
+    - {name: gpt, cli: codex, model: gpt-6-luna}   # only GPT model our ChatGPT-account Codex accepts (sol/astra rejected)
+    - {name: mistral, cli: vibe, model: mistral-large-4-0-3}   # Mistral Large 4 via the vibe CLI
+    # Google's Hydrogen (replaces the deprecated Gemini) has no headless CLI here yet; add it
+    # here once its CLI and model id are known (D17). Gemini 3.8 Flash was dropped.
+    # More scorers can be added later (e.g. grok, mistral): any CLI that reads the prompt
+    # on stdin and prints the answer needs a branch in s5_score.call_model. Fix the
+    # model set before the full run (#17) so every spec is scored by the same models.
+  throttle_delay_s: 2        # pause after each uncached CLI call (gentle on subscription limits)
+  workers_per_model: 6       # parallel CLI calls per model; all models run at once (D18)
+  usage_limit_backoff_s: [60, 300, 900]   # waits after a usage-limit error; then the model is dropped for the run (cache resumes it)
+  usage_limit_patterns: ["usage limit", "rate limit", "limit reached", "quota", "too many requests", "429"]
+  call_timeout_s: 900
+  max_spec_chars: 60000      # longer specs are truncated, and the truncation is logged
+
+fixes:
+  windows_days: [14, 30, 90] # 30 is primary
+  primary_window_days: 30
+
+baseline:                    # S7 baseline_churn control (D13)
+  window_days: 90            # commits/week to the PR's code files in the N days before it was created
+  min_exposure_days: 7       # a repo younger than the window counts its age, but at least this
+
+controls:                    # S7 task_type + complexity controls (D20); rules only, no LLM
+  # task_type from the PR title. 1) a conventional-commit prefix ("feat(x):", "fix:", "[Feature]"),
+  # 2) else the first matching keyword rule below (case-insensitive, whole words), 3) else "other".
+  task_types: [feature, bugfix, refactor, docs, infra, other]
+  prefixes:
+    feature: [feat, feature, add, new]
+    bugfix: [fix, bugfix, hotfix, bug]
+    refactor: [refactor, cleanup, simplify]
+    docs: [docs, doc, documentation]
+    infra: [chore, ci, build, deps, release, workflow]
+    other: [test, tests, perf, style, revert, wip]
+  keywords:                  # first match wins, so the order is part of the rule
+    - [bugfix, 'fix|fixes|fixed|bug|hotfix|regression|crash|resolve']
+    - [refactor, 'refactor|refactoring|cleanup|clean up|restructure|rename|simplify|unexport|migrate']
+    - [docs, 'docs?|documentation|readme|changelog']
+    - [infra, 'ci|cd|build|release|promote|bump|deps|dependabot|dependencies|docker|workflow|pipeline|publish|version']
+    - [feature, 'add|adds|added|implement|implements|support|introduce|enable|create|new|feature|enhance|improve|update']
+  # complexity = distinct directories among the PR's code files, truncated to this many
+  # path levels (the file's own name is never counted).
+  complexity_dir_depth: 2
+
+compare:                     # included vs excluded report (S7, D14)
+  top_languages: 8           # most common repo languages shown; the rest are pooled
+
+validation:                  # human-validation samples (docs/04); `make draw SET=V<k>`, D15
+  V1: {n: 100, min_per_stratum: 30, annotators: [aryaman]}  # links, strata = PR link tier
+  V2: {n: 100, min_per_stratum: 8, annotators: [aryaman]}   # agents, strata = pr_agent.agent
+  V3: {n: 48, min_per_stratum: 8, annotators: [aryaman]}    # how-detail, strata = S5 score; label blind
+  V4: {n: 100, annotators: [aryaman]}                       # SRS of SZZ fixes in the primary window
+  V5: {n: 50, annotators: [aryaman]}                        # SRS of PRs (pr_fixes), recall
+
+gates:                       # go/no-go thresholds (docs/04-sampling-and-validation.md)
+  link_precision: 0.85
+  agent_precision: 0.90
+  krippendorff_alpha: 0.67
+  fix_precision: 0.70
+  max_smd: 0.10
+
+seed: 520

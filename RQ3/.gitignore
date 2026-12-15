@@ -1,0 +1,31 @@
+# Data never goes in git: it is re-downloadable or re-minable.
+data/*
+!data/README.md
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Notebooks / OS
+.ipynb_checkpoints/
+.DS_Store
+
+# R default graphics device output
+Rplots.pdf
+
+# Output of the README's "Reproduce Table 4" command
+rerun-rq3/

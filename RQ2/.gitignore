@@ -1,0 +1,11 @@
+# regenerable pipeline intermediates (scripts/step1-3)
+data/skills_clean.parquet
+data/sample100k.parquet
+data/nbr.npy
+data/sim.npy
+data/selected200.parquet
+.env
+
+# OS / Python junk
+.DS_Store
+__pycache__/
