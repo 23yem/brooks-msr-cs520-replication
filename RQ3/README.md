@@ -139,17 +139,19 @@ CLEANUP.md             everything this project puts on disk, and how to remove i
 | [03 Stages](docs/03-stages.md) | Each stage's inputs, rules, outputs, with diagrams |
 | [04 Sampling & validation](docs/04-sampling-and-validation.md) | What we sample, how, and every go/no-go gate |
 | [05 Analysis plan](docs/05-analysis-plan.md) | Frozen model, causal DAG, robustness checks |
-| [06 Work plan](docs/06-work-plan.md) | Two-person split, timeline, hand-offs, issue map |
+| [06 Work plan](docs/06-work-plan.md) | Original two-person plan, timeline, hand-offs, issue map |
 | [Decisions](docs/decisions.md) | Every design choice with its reason (D1…) |
 | [System design (HTML)](docs/system-design.html) | The original one-page design |
 | [AGENTS.md](AGENTS.md) | Rules for humans and AI agents working in this repo |
 
 ## Team
 
-| Track | Owner | Stages |
+RQ3 contributions, as listed in Appendix A of the report:
+
+| Who | Built | Wrote |
 |---|---|---|
-| **A: Data & mining** | @aryamantepal | S0–S4, S6, the spec text loader |
-| **B: Measurement & analysis** | @krizer18 | S5 scoring + human validation, S7, paper |
+| **Aryaman Tepal** (@aryamantepal) | RQ3 hypotheses and analysis plan, SpecMine selection (S1), specification linking (S2), three-model detail scoring (S5) | RQ3 methods, related work |
+| **Kabir Sharma** (@krizer18) | Agent labeling (S4), SZZ fix detection (S6), negative-binomial models and robustness checks (S7) | RQ3 results, threats to validity, conclusion |
 
 Work is tracked in [GitHub Issues](https://github.com/aryamantepal/CS520-Final/issues)
 under four milestones; see [docs/06-work-plan.md](docs/06-work-plan.md).

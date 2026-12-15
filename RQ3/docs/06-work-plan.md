@@ -1,5 +1,8 @@
 # 06 · Work plan
 
+> This is the original plan. The final split was different: see
+> [Team](../README.md#team) in the README for who did what.
+
 Two tracks that run in parallel and meet at S7. **Track A** owns the data (what each
 PR is, who wrote it, what broke after it). **Track B** owns the measurement and the
 inference (how detailed the spec was, and what the model says).
