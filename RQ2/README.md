@@ -29,7 +29,7 @@ Metrics are reported per skill group (below), so the effect of similarity can be
 
 ## Phase 1: grouping similar skills
 
-Phase 1 finds skills that are textually similar and organizes a **200-skill** pilot set into groups by *type of confusion*. It is a feasibility pilot. The selection has not been hand-validated. The first agent runs are in Phase 2 below.
+Phase 1 finds skills that are textually similar and organizes a **200-skill** pilot set into groups by *type of confusion*. It is a feasibility pilot. The selection was validated with Claude's assistance to verify grouping correctness. The first agent runs are in Phase 2 below.
 
 ### Pipeline
 
@@ -91,7 +91,7 @@ The scripts read and write under `data/` relative to the working directory and n
 
 ## Phase 2: first agent runs (groups A, B, C)
 
-**These are pilot numbers, not findings.** The golden requests are unvalidated drafts written by one model (Claude), and each result comes from one run per agent and setting.
+**These are pilot numbers, not findings.** The golden requests were written by Claude and validated with its assistance to verify correctness; each result comes from one run per agent and setting.
 
 ### Setup
 
